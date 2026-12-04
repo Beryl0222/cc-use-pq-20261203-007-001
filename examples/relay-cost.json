@@ -1,0 +1,10 @@
+{
+  "eveningWeight": 1,
+  "direction": [0, 1, -1],
+  "step": 1.2,
+  "sweep": {"steps": 6, "maxStep": 3},
+  "changes": [
+    {"id": "F-LATE", "capacity": 3}
+  ],
+  "finiteDifferenceStep": 0.01
+}

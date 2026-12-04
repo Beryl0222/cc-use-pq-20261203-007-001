@@ -5,6 +5,7 @@ import {need} from '../domain/validate.js';
 type Json = null | string | boolean | number | Json[] | {[key:string]:Json};
 
 function build(value: unknown): Json {
+  if (value === undefined) return null;
   if (value === null || typeof value === 'boolean' || typeof value === 'string') return value;
   if (typeof value === 'number') {
     need(Number.isFinite(value),'非有限数不能进入制品');

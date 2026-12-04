@@ -1,0 +1,17 @@
+{
+  "name": "legacy-zone-a-edge-trial",
+  "left": [
+    {"id": "L-MAIN", "group": "pre-noon-arrival", "mass": 10},
+    {"id": "L-DONE", "group": "settled-before-noon", "mass": 4}
+  ],
+  "right": [
+    {"id": "RA", "group": "zone-a-receiver", "mass": 14}
+  ],
+  "features": ["common"],
+  "coefficients": [0],
+  "temperature": 1,
+  "arcs": [
+    {"id": "a-main", "from": "L-MAIN", "to": "RA", "base": 1, "feature": [0]},
+    {"id": "a-done", "from": "L-DONE", "to": "RA", "base": 0.5, "feature": [0]}
+  ]
+}

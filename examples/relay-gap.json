@@ -1,0 +1,37 @@
+{
+  "name": "relay-gap-window",
+  "periods": ["am", "noon", "eve", "next"],
+  "asOf": "am",
+  "tolerance": 1e-10,
+  "zones": [
+    {"id": "zf", "name": "前段接驳区"},
+    {"id": "zb", "name": "后段接驳区"}
+  ],
+  "origins": [
+    {"id": "O1", "mass": 10}
+  ],
+  "destinations": [
+    {"id": "D-NOON", "name": "午间班", "role": "noon", "target": 6},
+    {"id": "D-EVE", "name": "晚班", "role": "evening", "target": 10},
+    {"id": "D-NEXT", "name": "次日班", "role": "next", "target": 10}
+  ],
+  "lots": [
+    {
+      "id": "L-GAP",
+      "arrival": "am",
+      "quantity": 10,
+      "kind": "open",
+      "windowFrom": "noon",
+      "windowTo": "noon",
+      "holdCost": 0
+    }
+  ],
+  "front": [
+    {"id": "F1", "zone": "zf", "from": "O1", "lot": "L-GAP", "period": "am", "capacity": 10, "cost": 1.0}
+  ],
+  "back": [
+    {"id": "K-NOON", "zone": "zb", "destination": "D-NOON", "period": "noon", "capacity": 6, "cost": 2.0},
+    {"id": "K-EVE", "zone": "zb", "destination": "D-EVE", "period": "eve", "capacity": 10, "cost": 4.0},
+    {"id": "K-NEXT", "zone": "zb", "destination": "D-NEXT", "period": "next", "capacity": 10, "cost": 6.0}
+  ]
+}

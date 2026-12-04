@@ -20,6 +20,8 @@ import {difference} from './analysis/metrics.js';
 import {readProblem,readRules} from './domain/problem.js';
 import {need,quantity,record} from './domain/validate.js';
 import {featureAdjoint,linearRules} from './numeric/adjoint.js';
+import {readRelay,readCostRequest} from './relay/domain.js';
+import {sealRelay,replayRelay,sealCost,sealLegacy} from './relay/artifact.js';
 
 function count(args:string[],low:number,high=low) {
   need(args.length>=low && args.length<=high,'参数数量有误，使用 help 查看');
@@ -183,6 +185,66 @@ const methods = {
     await save(output,result);
     return {spent:result.spent,processed:result.processed};
   },
+  async relay(args:string[]) {
+    count(args,2,3);
+    const [input,output,requestPath]=args;
+    distinguish(output,input,requestPath);
+    const problem=readRelay(await read(input));
+    let request:{eveningWeight?:number;tolerance?:number}|undefined;
+    if (requestPath) {
+      const raw=await read(requestPath);
+      const d=record(raw,[],['eveningWeight','tolerance'],'接驳计划请求');
+      request={
+        ...(d.eveningWeight===undefined?{}:{eveningWeight:quantity(d.eveningWeight,-100,100,'晚班目标权重')}),
+        ...(d.tolerance===undefined?{}:{tolerance:quantity(d.tolerance,1e-12,1e-3,'残差上限')}),
+      };
+    }
+    const document=sealRelay(problem,request);
+    await save(output,document);
+    const p=document.plan;
+    return {
+      state:p.state,digest:document.digest,required:p.required,dispatched:p.dispatched,shortage:p.shortage,
+      evening:p.totals.evening,noon:p.totals.noon,next:p.totals.next,
+      retained:p.totals.retainedCrossPeriod,notArrived:p.totals.notArrived,settled:p.totals.settled,
+      objective:p.totals.objective,obstructions:p.obstructions.length,
+    };
+  },
+  async 'relay-cost'(args:string[]) {
+    count(args,3);
+    const [input,requestPath,output]=args;
+    distinguish(output,input,requestPath);
+    const problem=readRelay(await read(input));
+    const request=readCostRequest(await read(requestPath),problem);
+    const document=sealCost(problem,request);
+    await save(output,document);
+    const r=document.response;
+    return {
+      state:'computed',digest:document.digest,weight:r.eveningWeight,
+      baseEvening:r.base.totals.evening,
+      points:r.points.length,eligible:r.eligible.length,blocked:r.blocked.length,
+      finiteDifference:r.finiteDifference,
+    };
+  },
+  async 'relay-legacy'(args:string[]) {
+    count(args,3);
+    const [input,trialPath,output]=args;
+    distinguish(output,input,trialPath);
+    const problem=readRelay(await read(input));
+    const document=sealLegacy(problem,await read(trialPath));
+    await save(output,document);
+    const r=document.reconciliation;
+    return {
+      state:'reconciled',digest:document.digest,trials:r.trialCount,
+      doubleCounted:r.doubleCountedLots.map(d=>d.lotId),
+      excludedNotArrived:r.excluded.notArrivedOutflow,
+      excludedSettled:r.excluded.settledOutflow,
+      progressInjected:0,
+    };
+  },
+  async 'relay-verify'(args:string[]) {
+    count(args,1);
+    return replayRelay(await read(args[0]));
+  },
 };
 const help=[
   'solve PROBLEM OUTPUT [RULES] [CHECKPOINT]',
@@ -202,6 +264,10 @@ const help=[
   'select PROBLEM REQUEST OUTPUT [RULES]',
   'closures PROBLEM REQUEST OUTPUT [RULES]',
   'batch REQUEST OUTPUT',
+  'relay PROBLEM OUTPUT [REQUEST]',
+  'relay-cost PROBLEM REQUEST OUTPUT',
+  'relay-legacy PROBLEM TRIAL OUTPUT',
+  'relay-verify ARTIFACT',
 ];
 
 export async function main(argv:string[]) {

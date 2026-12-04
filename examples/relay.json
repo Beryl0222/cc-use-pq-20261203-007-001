@@ -1,0 +1,58 @@
+{
+  "name": "zhongzhan-liangban-jingzheng",
+  "periods": ["am", "noon", "eve", "next"],
+  "asOf": "am",
+  "tolerance": 1e-10,
+  "zones": [
+    {"id": "zf", "name": "前段接驳区"},
+    {"id": "zb", "name": "后段接驳区"}
+  ],
+  "origins": [
+    {"id": "O-MAIN", "mass": 10},
+    {"id": "O-LATE", "mass": 6}
+  ],
+  "destinations": [
+    {"id": "D-AM", "name": "午前已交割去向", "role": "other", "target": 4},
+    {"id": "D-NOON", "name": "午间班", "role": "noon", "target": 6},
+    {"id": "D-EVE", "name": "晚班", "role": "evening", "target": 8},
+    {"id": "D-NEXT", "name": "次日班", "role": "next", "target": 12}
+  ],
+  "lots": [
+    {
+      "id": "L-DONE",
+      "arrival": "am",
+      "quantity": 4,
+      "kind": "settled",
+      "settled": {"back": "K-AM", "destination": "D-AM", "quantity": 4}
+    },
+    {
+      "id": "L-MAIN",
+      "arrival": "am",
+      "quantity": 10,
+      "kind": "open",
+      "windowFrom": "noon",
+      "windowTo": "next",
+      "holdCost": 0.2
+    },
+    {
+      "id": "L-LATE",
+      "arrival": "eve",
+      "quantity": 6,
+      "kind": "open",
+      "windowFrom": "next",
+      "windowTo": "next",
+      "holdCost": 0.2
+    }
+  ],
+  "front": [
+    {"id": "F-LATE", "zone": "zf", "from": "O-LATE", "lot": "L-LATE", "period": "eve", "capacity": 6, "cost": 1.5},
+    {"id": "F-MAIN", "zone": "zf", "from": "O-MAIN", "lot": "L-MAIN", "period": "am", "capacity": 10, "cost": 1.0},
+    {"id": "F-ME", "zone": "zf", "from": "O-MAIN", "lot": "L-MAIN", "period": "eve", "capacity": 10, "cost": 2.0}
+  ],
+  "back": [
+    {"id": "K-AM", "zone": "zb", "destination": "D-AM", "period": "am", "capacity": 6, "cost": 0},
+    {"id": "K-NOON", "zone": "zb", "destination": "D-NOON", "period": "noon", "capacity": 6, "cost": 2.0},
+    {"id": "K-EVE", "zone": "zb", "destination": "D-EVE", "period": "eve", "capacity": 8, "cost": 4.0},
+    {"id": "K-NEXT", "zone": "zb", "destination": "D-NEXT", "period": "next", "capacity": 12, "cost": 6.0}
+  ]
+}

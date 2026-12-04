@@ -1,0 +1,401 @@
+{
+  "kind": "relay-legacy-bundle",
+  "name": "two-zone-edge-trials",
+  "asOf": "am",
+  "trials": [
+    {
+      "name": "zone-a-edge-trial",
+      "zone": "zf",
+      "artifact": {
+        "digest": "c69b1308628108bd087f071a891cbf2765dee5adddfb11a02407152bfd9e6519",
+        "previous": null,
+        "problem": {
+          "arcs": [
+            {
+              "base": 0.5,
+              "feature": [
+                0
+              ],
+              "from": "L-DONE",
+              "id": "a-done",
+              "to": "RA"
+            },
+            {
+              "base": 1,
+              "feature": [
+                0
+              ],
+              "from": "L-MAIN",
+              "id": "a-main",
+              "to": "RA"
+            }
+          ],
+          "coefficients": [
+            0
+          ],
+          "features": [
+            "common"
+          ],
+          "left": [
+            {
+              "group": "settled-before-noon",
+              "id": "L-DONE",
+              "mass": 4
+            },
+            {
+              "group": "pre-noon-arrival",
+              "id": "L-MAIN",
+              "mass": 10
+            }
+          ],
+          "name": "legacy-zone-a-edge-trial",
+          "right": [
+            {
+              "group": "zone-a-receiver",
+              "id": "RA",
+              "mass": 14
+            }
+          ],
+          "temperature": 1
+        },
+        "result": {
+          "checkpoint": {
+            "digest": "7b4eeb611f936a7e7d79c39de3668c6ddae1bef9c639be545647c7d484cd0d55",
+            "inputHash": "db1aff689cce7522125a4d26bcfe9d7920871bd692b07e7406bd06a823187939",
+            "left": [
+              1.8862943611198901,
+              3.3025850929940455
+            ],
+            "right": [
+              0
+            ],
+            "schema": 1,
+            "supportHash": "cd19421aa5b30a99b49400f8141a86ad5b28f89712606517195629738698afe4",
+            "sweeps": 5
+          },
+          "report": {
+            "arcs": [
+              {
+                "active": true,
+                "cost": 0.5,
+                "flow": 3.9999999999999982,
+                "from": "L-DONE",
+                "id": "a-done",
+                "reason": null,
+                "to": "RA"
+              },
+              {
+                "active": true,
+                "cost": 1,
+                "flow": 9.999999999999998,
+                "from": "L-MAIN",
+                "id": "a-main",
+                "reason": null,
+                "to": "RA"
+              }
+            ],
+            "checks": {
+              "absolute": 3.552713678800501e-15,
+              "accountedMass": 13.999999999999996,
+              "residual": 4.440892098500626e-16,
+              "targetMass": 14,
+              "underflow": 0
+            },
+            "groups": [
+              {
+                "active": 1,
+                "allowed": 1,
+                "flow": 9.999999999999998,
+                "fromGroup": "pre-noon-arrival",
+                "strongest": {
+                  "flow": 9.999999999999998,
+                  "id": "a-main"
+                },
+                "toGroup": "zone-a-receiver",
+                "transportCost": 9.999999999999998
+              },
+              {
+                "active": 1,
+                "allowed": 1,
+                "flow": 3.9999999999999982,
+                "fromGroup": "settled-before-noon",
+                "strongest": {
+                  "flow": 3.9999999999999982,
+                  "id": "a-done"
+                },
+                "toGroup": "zone-a-receiver",
+                "transportCost": 1.9999999999999991
+              }
+            ],
+            "inputHash": "db1aff689cce7522125a4d26bcfe9d7920871bd692b07e7406bd06a823187939",
+            "left": [
+              {
+                "activeDegree": 1,
+                "group": "settled-before-noon",
+                "id": "L-DONE",
+                "received": 3.9999999999999982,
+                "requested": 4,
+                "residual": -1.7763568394002505e-15
+              },
+              {
+                "activeDegree": 1,
+                "group": "pre-noon-arrival",
+                "id": "L-MAIN",
+                "received": 9.999999999999998,
+                "requested": 10,
+                "residual": -1.7763568394002505e-15
+              }
+            ],
+            "objectives": {
+              "dual": 26.57102837442002,
+              "gap": -1.0658141036401503e-14,
+              "regularized": 26.57102837442001,
+              "transport": 11.999999999999996
+            },
+            "progress": [
+              {
+                "absolute": 3.552713678800501e-15,
+                "relative": 4.440892098500626e-16,
+                "sweep": 5
+              }
+            ],
+            "right": [
+              {
+                "activeDegree": 2,
+                "group": "zone-a-receiver",
+                "id": "RA",
+                "received": 13.999999999999996,
+                "requested": 14,
+                "residual": -3.552713678800501e-15
+              }
+            ],
+            "status": "converged",
+            "support": {
+              "active": 2,
+              "components": [
+                {
+                  "edges": 2,
+                  "independentDirections": 0,
+                  "left": 2,
+                  "right": 1
+                }
+              ],
+              "excluded": 0,
+              "independentDirections": 0,
+              "maximumColumn": 2,
+              "maximumRow": 1
+            },
+            "supportHash": "cd19421aa5b30a99b49400f8141a86ad5b28f89712606517195629738698afe4",
+            "sweeps": 5,
+            "visits": 42
+          },
+          "state": "feasible"
+        },
+        "rules": {
+          "checkEvery": 5,
+          "sweeps": 1500,
+          "tolerance": 1e-9,
+          "visits": 70000000
+        },
+        "schema": 1
+      }
+    },
+    {
+      "name": "zone-b-edge-trial",
+      "zone": "zb",
+      "artifact": {
+        "digest": "6fc22ac973e2be223fada9622062f95bb31a5e225381d0a81f7fc6d9590b5547",
+        "previous": null,
+        "problem": {
+          "arcs": [
+            {
+              "base": 1,
+              "feature": [
+                0
+              ],
+              "from": "L-LATE",
+              "id": "b-late",
+              "to": "RB"
+            },
+            {
+              "base": 0,
+              "feature": [
+                0
+              ],
+              "from": "L-MAIN",
+              "id": "b-main",
+              "to": "RB"
+            }
+          ],
+          "coefficients": [
+            0
+          ],
+          "features": [
+            "common"
+          ],
+          "left": [
+            {
+              "group": "evening-not-arrived",
+              "id": "L-LATE",
+              "mass": 6
+            },
+            {
+              "group": "pre-noon-arrival",
+              "id": "L-MAIN",
+              "mass": 10
+            }
+          ],
+          "name": "legacy-zone-b-edge-trial",
+          "right": [
+            {
+              "group": "zone-b-receiver",
+              "id": "RB",
+              "mass": 16
+            }
+          ],
+          "temperature": 1
+        },
+        "result": {
+          "checkpoint": {
+            "digest": "c45b3f579053a9ab5723a749f75afaf66b398b95cd98332e046497221773fade",
+            "inputHash": "c59da4184796bc09b72a3e0e00b26c13e6de8ac8d89d4445d62139c6037953c4",
+            "left": [
+              2.7917594692280545,
+              2.3025850929940455
+            ],
+            "right": [
+              0
+            ],
+            "schema": 1,
+            "supportHash": "0a5c773aa02f681ec0eb75974261760866ff8293d0393cd34e7f9adcde4e1959",
+            "sweeps": 5
+          },
+          "report": {
+            "arcs": [
+              {
+                "active": true,
+                "cost": 1,
+                "flow": 5.9999999999999964,
+                "from": "L-LATE",
+                "id": "b-late",
+                "reason": null,
+                "to": "RB"
+              },
+              {
+                "active": true,
+                "cost": 0,
+                "flow": 9.999999999999998,
+                "from": "L-MAIN",
+                "id": "b-main",
+                "reason": null,
+                "to": "RB"
+              }
+            ],
+            "checks": {
+              "absolute": 5.329070518200751e-15,
+              "accountedMass": 15.999999999999995,
+              "residual": 5.921189464667501e-16,
+              "targetMass": 16,
+              "underflow": 0
+            },
+            "groups": [
+              {
+                "active": 1,
+                "allowed": 1,
+                "flow": 5.9999999999999964,
+                "fromGroup": "evening-not-arrived",
+                "strongest": {
+                  "flow": 5.9999999999999964,
+                  "id": "b-late"
+                },
+                "toGroup": "zone-b-receiver",
+                "transportCost": 5.9999999999999964
+              },
+              {
+                "active": 1,
+                "allowed": 1,
+                "flow": 9.999999999999998,
+                "fromGroup": "pre-noon-arrival",
+                "strongest": {
+                  "flow": 9.999999999999998,
+                  "id": "b-main"
+                },
+                "toGroup": "zone-b-receiver",
+                "transportCost": 0
+              }
+            ],
+            "inputHash": "c59da4184796bc09b72a3e0e00b26c13e6de8ac8d89d4445d62139c6037953c4",
+            "left": [
+              {
+                "activeDegree": 1,
+                "group": "evening-not-arrived",
+                "id": "L-LATE",
+                "received": 5.9999999999999964,
+                "requested": 6,
+                "residual": -3.552713678800501e-15
+              },
+              {
+                "activeDegree": 1,
+                "group": "pre-noon-arrival",
+                "id": "L-MAIN",
+                "received": 9.999999999999998,
+                "requested": 10,
+                "residual": -1.7763568394002505e-15
+              }
+            ],
+            "objectives": {
+              "dual": 23.776407745308788,
+              "gap": -1.4210854715202004e-14,
+              "regularized": 23.776407745308774,
+              "transport": 5.9999999999999964
+            },
+            "progress": [
+              {
+                "absolute": 5.329070518200751e-15,
+                "relative": 5.921189464667501e-16,
+                "sweep": 5
+              }
+            ],
+            "right": [
+              {
+                "activeDegree": 2,
+                "group": "zone-b-receiver",
+                "id": "RB",
+                "received": 15.999999999999995,
+                "requested": 16,
+                "residual": -5.329070518200751e-15
+              }
+            ],
+            "status": "converged",
+            "support": {
+              "active": 2,
+              "components": [
+                {
+                  "edges": 2,
+                  "independentDirections": 0,
+                  "left": 2,
+                  "right": 1
+                }
+              ],
+              "excluded": 0,
+              "independentDirections": 0,
+              "maximumColumn": 2,
+              "maximumRow": 1
+            },
+            "supportHash": "0a5c773aa02f681ec0eb75974261760866ff8293d0393cd34e7f9adcde4e1959",
+            "sweeps": 5,
+            "visits": 42
+          },
+          "state": "feasible"
+        },
+        "rules": {
+          "checkEvery": 5,
+          "sweeps": 1500,
+          "tolerance": 1e-9,
+          "visits": 70000000
+        },
+        "schema": 1
+      }
+    }
+  ]
+}
